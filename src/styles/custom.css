@@ -1,0 +1,170 @@
+/* Custom styles for Arcana Workspace */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Force dark mode */
+body {
+  background: #0a0a0a !important;
+  color: white !important;
+}
+
+/* Widget hover effects */
+.widget-container {
+  transition: all 0.2s ease;
+}
+
+.widget-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Resize handle styles - Apple-inspired */
+.react-resizable-handle {
+  position: absolute;
+  z-index: 1;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.react-resizable-handle-right {
+  right: -4px;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+.react-resizable-handle-bottom {
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  cursor: ns-resize;
+  background: transparent;
+}
+
+.react-resizable-handle-bottomRight {
+  right: -8px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+
+/* Visual indicators for resize handles */
+.group:hover .react-resizable-handle-right::after,
+.group:hover .react-resizable-handle-bottom::after {
+  content: '';
+  position: absolute;
+  background: rgba(59, 130, 246, 0.6);
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group:hover .react-resizable-handle-right::after {
+  top: 50%;
+  right: 2px;
+  width: 4px;
+  height: 40px;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+.group:hover .react-resizable-handle-bottom::after {
+  left: 50%;
+  bottom: 2px;
+  width: 40px;
+  height: 4px;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+.group:hover .react-resizable-handle-bottomRight::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  background: rgba(59, 130, 246, 0.9);
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.6);
+}
+
+/* Active resize state */
+.react-resizable-handle-right:active::after,
+.react-resizable-handle-bottom:active::after,
+.react-resizable-handle-bottomRight:active::after {
+  background: rgba(59, 130, 246, 1) !important;
+}
+
+/* Drag preview */
+.widget-dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  transition: all 0.2s ease;
+}
+
+/* Smooth animations for widget transitions */
+.widget-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Grid drop zone highlight */
+.drop-zone-active {
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px dashed rgba(59, 130, 246, 0.5);
+  border-radius: 8px;
+}
+
+/* Apple-style widget shadow on hover in edit mode */
+.group:hover {
+  filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.15));
+}
+
+/* Smooth scaling for resizing */
+.react-resizable {
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Widget container improvements */
+[draggable="true"] {
+  cursor: grab;
+}
+
+[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* Prevent text selection during drag */
+.group:active {
+  user-select: none;
+  -webkit-user-select: none;
+}
